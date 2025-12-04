@@ -1,0 +1,22 @@
+import { PrismaClient } from '@prisma/client';
+
+const prisma = new PrismaClient();
+
+export const getTags = async (req, res) => {
+  try {
+    const tags = await prisma.tag.findMany();
+    res.json(tags);
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+};
+
+export const createTag = async (req, res) => {
+  try {
+    const { name } = req.body;
+    const tag = await prisma.tag.create({ data: { name } });
+    res.json(tag);
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+};
